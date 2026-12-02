@@ -1,5 +1,5 @@
-from juego import nivel_dificil, nivel_facil, nivel_medio
-from validaciones import pedir_eleccion, pedir_reintento, validar_pedir_eleccion
+from app.juego import nivel_dificil, nivel_facil, nivel_medio
+from app.validaciones import pedir_eleccion, pedir_reintento, validar_pedir_eleccion
 
 
 def mostrar_menu():

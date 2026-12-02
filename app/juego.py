@@ -1,6 +1,6 @@
 import random
 
-from validaciones import (
+from app.validaciones import (
     pedir_numero_dificil,
     pedir_numero_facil,
     pedir_numero_medio,
