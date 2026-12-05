@@ -38,3 +38,15 @@ def test_nivel_medio_ganar(monkeypatch,capsys):
     #Then: Se espera que la salida contenga "Ganaste"
     assert "Ganaste" in captured.out
 
+def test_nivel_medio_perder(monkeypatch,capsys):
+    #Given: Se simula que el numero ganador es 25 y el usuario elige 30
+    monkeypatch.setattr(juego.random, "randint", lambda a, b: 25)
+    monkeypatch.setattr(juego, "pedir_numero_medio", lambda: 30) 
+
+    #When: Se llama a la funcion nivel_medio y se crea un objeto para capturar la salida
+    nivel_medio()
+    captured = capsys.readouterr()
+
+    #Then: Se espera que la salida contenga "Perdiste,ya no tienes mas intentos"
+    assert "Perdiste,ya no tienes mas intentos" in captured.out
+    
