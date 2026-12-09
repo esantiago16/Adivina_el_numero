@@ -1,3 +1,4 @@
+from ast import While
 import random
 
 from app.validaciones import (
@@ -7,6 +8,26 @@ from app.validaciones import (
     validar_pedir_numero,
 )
 
+def jugar_nivel(intentos,funcion_input_numero,numero_final_rango):
+    
+    numero_secreto = random.randint(1,numero_final_rango)
+    num_intentos = intentos
+
+    while num_intentos > 0 :
+        num_input = funcion_input_numero()
+        if not validar_pedir_numero(num_input,1, numero_final_rango) :
+            print("Numero fuera de rango, vuelve a intentarlo")
+            continue 
+
+        if numero_secreto == num_input:
+            print("Ganaste")
+            break
+        else :
+            num_intentos -=1   
+            print(f"Ese no es, te quedan {num_intentos} intentos")
+
+    if num_intentos < 1 :
+        print("Perdiste,ya no tienes mas intentos")
 
 def nivel_facil():
     facil = random.randint(1,10)
