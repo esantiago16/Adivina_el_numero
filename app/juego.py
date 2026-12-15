@@ -21,13 +21,14 @@ def jugar_nivel(intentos,funcion_input_numero,numero_final_rango):
 
         if numero_secreto == num_input:
             print("Ganaste")
-            break
+            return "Has ganado"
         else :
             num_intentos -=1   
             print(f"Ese no es, te quedan {num_intentos} intentos")
 
-    if num_intentos < 1 :
-        print("Perdiste,ya no tienes mas intentos")
+
+    print("Perdiste,ya no tienes mas intentos")
+    return "Has perdido"
 
 def nivel_facil():
     jugar_nivel(6,pedir_numero_facil,10)
