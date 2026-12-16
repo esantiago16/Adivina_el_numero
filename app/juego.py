@@ -31,10 +31,10 @@ def jugar_nivel(intentos,funcion_input_numero,numero_final_rango):
     return "Has perdido"
 
 def nivel_facil():
-    jugar_nivel(6,pedir_numero_facil,10)
+    return jugar_nivel(6,pedir_numero_facil,10)
 
 def nivel_medio():
-    jugar_nivel(4,pedir_numero_medio,50)
+    return jugar_nivel(4,pedir_numero_medio,50)
 
 def nivel_dificil():
-    jugar_nivel(2,pedir_numero_dificil,100)
+    return jugar_nivel(2,pedir_numero_dificil,100)
