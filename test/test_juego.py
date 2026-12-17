@@ -49,26 +49,26 @@ def test_nivel_medio_perder(monkeypatch):
     #Then: Se espera que la salida contenga "Has perdido"
     assert perder_medio == "Has perdido"
 
-def test_nivel_dificil_ganar(monkeypatch,capsys):
+def test_nivel_dificil_ganar(monkeypatch):
+    
     #Given: Se simula que el numero ganador es 50 y el usuario elige 50
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 50)
     monkeypatch.setattr(juego, "pedir_numero_dificil", lambda: 50) 
 
-    #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar la salida
-    nivel_dificil()
-    captured = capsys.readouterr()
+    #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar el resultado
+    ganar_dificil = nivel_dificil()
 
-    #Then: Se espera que la salida contenga "Ganaste"
-    assert "Ganaste" in captured.out
+    #Then: Se espera que la salida contenga "Has ganado"
+    assert ganar_dificil == "Has ganado"
 
-def test_nivel_dificil_perder(monkeypatch,capsys):
+def test_nivel_dificil_perder(monkeypatch):
+
     #Given: Se simula que el numero ganador es 50 y el usuario elige 30
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 50)
     monkeypatch.setattr(juego, "pedir_numero_dificil", lambda: 30) 
 
-    #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar la salida
-    nivel_dificil()
-    captured = capsys.readouterr()
+    #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar el resultado
+    perder_dificil = nivel_dificil()
 
-    #Then: Se espera que la salida contenga "Perdiste,ya no tienes mas intentos"
-    assert "Perdiste,ya no tienes mas intentos" in captured.out
+    #Then: Se espera que la salida contenga "Has perdido"
+    assert perder_dificil == "Has perdido"
