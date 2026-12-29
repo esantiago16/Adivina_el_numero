@@ -26,3 +26,11 @@ def pedir_reintento():
     reintento = input("Quieres volver a jugar o salir?: ").lower().strip()
     return reintento
 
+def pedir_numero(numero_final_rango):
+    while True:
+        try:
+            numero = int(input(f"Dame un numero del 1 al {numero_final_rango}: "))
+            return numero
+        except ValueError:
+            print("Eso no es un numero, vuelve a intentarlo")
+    
