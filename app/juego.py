@@ -2,19 +2,17 @@
 import random
 
 from app.validaciones import (
-    pedir_numero_dificil,
-    pedir_numero_facil,
-    pedir_numero_medio,
     validar_pedir_numero,
+    pedir_numero
 )
 
-def jugar_nivel(intentos,funcion_input_numero,numero_final_rango):
+def jugar_nivel(intentos,numero_final_rango):
     
     numero_secreto = random.randint(1,numero_final_rango)
     num_intentos = intentos
 
     while num_intentos > 0 :
-        num_input = funcion_input_numero()
+        num_input = pedir_numero(numero_final_rango)
         if not validar_pedir_numero(num_input,1, numero_final_rango) :
             print("Numero fuera de rango, vuelve a intentarlo")
             continue 
@@ -31,10 +29,10 @@ def jugar_nivel(intentos,funcion_input_numero,numero_final_rango):
     return "Has perdido"
 
 def nivel_facil():
-    return jugar_nivel(6,pedir_numero_facil,10)
+    return jugar_nivel(6,10)
 
 def nivel_medio():
-    return jugar_nivel(4,pedir_numero_medio,50)
+    return jugar_nivel(4,50)
 
 def nivel_dificil():
-    return jugar_nivel(2,pedir_numero_dificil,100)
+    return jugar_nivel(2,100)
