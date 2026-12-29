@@ -5,7 +5,7 @@ def test_nivel_facil_ganar(monkeypatch):
     
     #Given: Se simula que el numero ganador es 5 y el usuario elige 5
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 5) 
-    monkeypatch.setattr(juego, "pedir_numero_facil", lambda: 5) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 5) 
 
     #When: Se llama a la funcion nivel_facil y se crea un objeto para capturar el resultado
     resultado_facil = nivel_facil()
@@ -17,7 +17,7 @@ def test_nivel_facil_perder(monkeypatch):
     
     #Given: Se simula que el numero ganador es 5 y el usuario elige 3
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 5)
-    monkeypatch.setattr(juego, "pedir_numero_facil", lambda: 3) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 3) 
 
     #When: Se llama a la funcion nivel_facil y se crea un objeto para capturar el resultado
     resultado_facil_perder = nivel_facil()
@@ -29,7 +29,7 @@ def test_nivel_medio_ganar(monkeypatch):
     
     #Given: Se simula que el numero ganador es 25 y el usuario elige 25
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 25)
-    monkeypatch.setattr(juego, "pedir_numero_medio", lambda: 25) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 25) 
 
     #When: Se llama a la funcion nivel_medio y se crea un objeto para capturar el resultado
     ganar_medio = nivel_medio()
@@ -41,7 +41,7 @@ def test_nivel_medio_perder(monkeypatch):
     
     #Given: Se simula que el numero ganador es 25 y el usuario elige 30
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 25)
-    monkeypatch.setattr(juego, "pedir_numero_medio", lambda: 30) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 30) 
 
     #When: Se llama a la funcion nivel_medio y se crea un objeto para capturar el resultado
     perder_medio = nivel_medio()
@@ -53,7 +53,7 @@ def test_nivel_dificil_ganar(monkeypatch):
     
     #Given: Se simula que el numero ganador es 50 y el usuario elige 50
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 50)
-    monkeypatch.setattr(juego, "pedir_numero_dificil", lambda: 50) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 50) 
 
     #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar el resultado
     ganar_dificil = nivel_dificil()
@@ -65,7 +65,7 @@ def test_nivel_dificil_perder(monkeypatch):
 
     #Given: Se simula que el numero ganador es 50 y el usuario elige 30
     monkeypatch.setattr(juego.random, "randint", lambda a, b: 50)
-    monkeypatch.setattr(juego, "pedir_numero_dificil", lambda: 30) 
+    monkeypatch.setattr(juego, "pedir_numero", lambda a: 30) 
 
     #When: Se llama a la funcion nivel_dificil y se crea un objeto para capturar el resultado
     perder_dificil = nivel_dificil()
